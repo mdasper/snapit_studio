@@ -46,6 +46,25 @@ export default function CtaFooter({
           margin-bottom: 3.5rem;
           box-sizing: border-box;
         }
+        .footer-credit-link {
+          background: rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-credit-link:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+        .footer-credit-link img {
+          transition: transform 0.3s ease;
+        }
+        .footer-credit-link:hover img {
+          transform: scale(1.05);
+        }
+        .footer-credit-link span:last-child {
+          transition: color 0.3s ease;
+        }
+        .footer-credit-link:hover span:last-child {
+          color: #C8D9E6;
+        }
         @media (max-width: 1080px) {
           .footer-columns-grid {
             grid-template-columns: repeat(2, 1fr);
@@ -487,6 +506,37 @@ export default function CtaFooter({
             <span>Natham, Tamil Nadu // Global Masters</span>
             <span style={{ color: 'var(--yellow)' }}>•</span>
             <span>Crafted with Motion & Optical Precision</span>
+            <a
+              href="https://11-11-digital-solution.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-credit-link"
+              aria-label="Crafted by 11 11 Digital Solutions — visit portfolio"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.625rem',
+                padding: '0.375rem 0.875rem',
+                borderRadius: '9999px',
+                color: '#fff',
+                textDecoration: 'none',
+                letterSpacing: 'normal',
+                whiteSpace: 'nowrap',
+                transition: 'background 0.3s ease',
+              }}
+            >
+              <span style={{ fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'rgba(255, 255, 255, 0.6)' }}>
+                Crafted by
+              </span>
+              <img
+                src="https://11-11-digital-solution.vercel.app/logo-credit.png"
+                alt=""
+                style={{ height: '1.25rem', width: 'auto', objectFit: 'contain' }}
+              />
+              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#fff' }}>
+                11 11 Digital Solutions
+              </span>
+            </a>
           </div>
         </div>
       </div>
