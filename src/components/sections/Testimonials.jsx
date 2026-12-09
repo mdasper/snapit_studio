@@ -25,7 +25,7 @@ const testimonials = [
   },
   {
     id: 3,
-    quote: "From our scriptwriting and on-location shoot in Natham to festival DCP mastering, they directed our short film with world-class cinematic discipline.",
+    quote: "From our scriptwriting and on-location shoot in Tamil Nadu to festival DCP mastering, they directed our short film with world-class cinematic discipline.",
     author: "Deepa Krishnan",
     role: "Independent Filmmaker",
     company: "Vivid Shorts",

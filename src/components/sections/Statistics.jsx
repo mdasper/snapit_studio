@@ -6,10 +6,9 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { value: 150, suffix: '+', label: 'Projects Completed' },
-  { value: 8, suffix: '+', label: 'Years of Experience' },
-  { value: 50, suffix: '+', label: 'Happy Clients' },
-  { value: 3, suffix: '', label: 'Core Disciplines (Video, Photo, Audio)' },
+  { value: 30, suffix: '+', label: 'Projects Completed' },
+  { value: 2, suffix: '+', label: 'Years' },
+  { value: 15, suffix: '+', label: 'Clients' },
 ];
 
 function StatItem({ value, suffix, label, animate }) {

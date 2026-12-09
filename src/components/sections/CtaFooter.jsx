@@ -9,7 +9,7 @@ export default function CtaFooter({
   eyebrow = 'Ready to Direct Your Story?',
   titlePrefix = "Let's make something",
   titleHighlight = 'remarkable.',
-  subtext = 'From high-concept commercial ads and viral reels to cinematic short films — our Natham studio turns ambitious ideas into cinema.',
+  subtext = 'From high-concept commercial ads and viral reels to cinematic short films — our Tamil Nadu studio turns ambitious ideas into cinema.',
   buttonText = 'Start A Project',
   buttonIcon = '🎬',
   buttonLink = '/contact',
@@ -321,7 +321,7 @@ export default function CtaFooter({
               Full-spectrum production house delivering high-end Ads Shoot, Viral Reels Production, Narrative Short Films Making, and Professional Video Editing.
             </p>
             <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', letterSpacing: '0.18em', textTransform: 'uppercase', color: 'var(--yellow)', fontWeight: 700 }}>
-              Natham, Tamil Nadu • Global Masters
+              Tamil Nadu • Est. 2025
             </span>
           </div>
 
@@ -460,34 +460,81 @@ export default function CtaFooter({
             >
               Connect & Feeds
             </h4>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-              {[
-                { label: 'Instagram Profile ↗', href: siteConfig.instagram },
-                { label: 'YouTube 4K Channel ↗', href: 'https://youtube.com' },
-                { label: 'Vimeo Pro Masters ↗', href: 'https://vimeo.com' },
-                { label: '2024 Studio Showreel ↗', href: '#showreel' },
-              ].map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{
-                      fontFamily: 'var(--font-body)',
-                      fontSize: '0.95rem',
-                      color: 'var(--cloud)',
-                      textDecoration: 'none',
-                      transition: 'color 0.2s ease',
-                      opacity: 0.85,
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--yellow)'; e.currentTarget.style.opacity = '1'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--cloud)'; e.currentTarget.style.opacity = '0.85'; }}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <a
+                href={siteConfig.instagram}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Instagram"
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '50%',
+                  border: '1px solid rgba(107,149,153,0.35)',
+                  backgroundColor: 'rgba(27,67,72,0.45)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--cloud)',
+                  textDecoration: 'none',
+                  transition: 'all 0.25s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = 'var(--deep)';
+                  e.currentTarget.style.backgroundColor = 'var(--yellow)';
+                  e.currentTarget.style.borderColor = 'var(--yellow)';
+                  e.currentTarget.style.transform = 'translateY(-3px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = 'var(--cloud)';
+                  e.currentTarget.style.backgroundColor = 'rgba(27,67,72,0.45)';
+                  e.currentTarget.style.borderColor = 'rgba(107,149,153,0.35)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+              </a>
+              <a
+                href={siteConfig.youtube}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="YouTube"
+                style={{
+                  width: '44px',
+                  height: '44px',
+                  borderRadius: '50%',
+                  border: '1px solid rgba(107,149,153,0.35)',
+                  backgroundColor: 'rgba(27,67,72,0.45)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--cloud)',
+                  textDecoration: 'none',
+                  transition: 'all 0.25s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = 'var(--deep)';
+                  e.currentTarget.style.backgroundColor = 'var(--yellow)';
+                  e.currentTarget.style.borderColor = 'var(--yellow)';
+                  e.currentTarget.style.transform = 'translateY(-3px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = 'var(--cloud)';
+                  e.currentTarget.style.backgroundColor = 'rgba(27,67,72,0.45)';
+                  e.currentTarget.style.borderColor = 'rgba(107,149,153,0.35)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+                  <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
 

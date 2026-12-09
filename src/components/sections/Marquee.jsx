@@ -5,7 +5,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MARQUEE_TEXT = 'ADS SHOOT · REELS PRODUCTION · SHORT FILMS MAKING · VIDEO EDITING · SNAPIT STUDIOZ · NATHAM · ';
+const MARQUEE_TEXT = 'ADS SHOOT · REELS PRODUCTION · SHORT FILMS MAKING · VIDEO EDITING · SNAPIT STUDIOZ · TAMIL NADU · ';
 const REPEAT = 4;
 const fullText = MARQUEE_TEXT.repeat(REPEAT);
 
@@ -41,7 +41,7 @@ export default function Marquee() {
       // Infinite loop
       animRef.current = gsap.to(track, {
         x: -totalWidth,
-        duration: 24,
+        duration: 45,
         ease: 'none',
         repeat: -1,
         modifiers: {

@@ -193,7 +193,7 @@ export default function Navbar() {
                   textTransform: 'uppercase',
                 }}
               >
-                ADS • REELS • SHORT FILMS • NATHAM
+                ADS • REELS • SHORT FILMS • TAMIL NADU
               </span>
             </div>
           </Link>

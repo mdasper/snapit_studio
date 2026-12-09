@@ -280,7 +280,7 @@ export default function Gallery() {
             fontWeight: 700,
           }}
         >
-          BTS Gallery // Natham
+          BTS Gallery // Tamil Nadu
         </span>
       </div>
 

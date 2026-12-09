@@ -7,7 +7,7 @@ export const projects = [
     tags: ['Short Film', 'Cinematography', 'Color Grading'],
     year: 2024,
     description:
-      'A sweeping narrative short film tracing the journey of five independent artists across Natham and Tamil Nadu, capturing their craft and aspirations through intimate vérité cinematography. Luminary Films commissioned this festival short film for international festival submission, earning selections at three prestigious screenings.',
+      'A sweeping narrative short film tracing the journey of five independent artists across Tamil Nadu, capturing their craft and aspirations through intimate vérité cinematography. Luminary Films commissioned this festival short film for international festival submission, earning selections at three prestigious screenings.',
     thumbnail: '/media/project_echoes.jpg',
     gradient: 'linear-gradient(135deg, #10282c 0%, #1b4348 50%, #6b9599 100%)',
     services: ['Short Film Direction', 'Cinematography', 'Color Grading', 'Sound Design', 'Festival DCP'],

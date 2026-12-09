@@ -7,10 +7,10 @@ import SplitReveal from '../ui/SplitReveal';
 gsap.registerPlugin(ScrollTrigger);
 
 const STATEMENT =
-  'We are SNAPIT STUDIOZ — a Natham-based creative production house specializing in Ads Shoot, Reels Production, Short Films Making, and Video Editing. Every frame we capture, every story we sculpt, every cut we craft is driven by one belief: your story deserves to be told with cinematic perfection.';
+  'We are SNAPIT STUDIOZ — a Tamil Nadu based creative production house specializing in Ads Shoot, Reels Production, Short Films Making, and Video Editing. Every frame we capture, every story we sculpt, every cut we craft is driven by one belief: your story deserves to be told with cinematic perfection.';
 
 // Words to highlight in yellow
-const HIGHLIGHT_WORDS = new Set(['SNAPIT', 'STUDIOZ', 'Natham-based', 'Ads', 'Reels', 'Films', 'Editing.', 'cinematic', 'perfection.']);
+const HIGHLIGHT_WORDS = new Set(['SNAPIT', 'STUDIOZ', 'Tamil', 'Nadu', 'Ads', 'Reels', 'Films', 'Editing.', 'cinematic', 'perfection.']);
 
 function buildWords(text) {
   return text.split(' ').map((word, i) => ({

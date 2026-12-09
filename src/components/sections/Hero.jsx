@@ -264,7 +264,7 @@ export default function Hero() {
             fontWeight: 600,
           }}
         >
-          Ads Shoot · Reels Production · Short Films · Video Editing — <span style={{ color: 'var(--yellow)' }}>Natham</span>
+          Ads Shoot · Reels Production · Short Films · Video Editing — <span style={{ color: 'var(--yellow)' }}>Tamil Nadu</span>
         </p>
 
         <div ref={ctaRef} style={{ opacity: 1 }}>

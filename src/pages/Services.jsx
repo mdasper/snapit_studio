@@ -3,56 +3,119 @@ import { Link } from 'react-router-dom';
 import { services } from '../data/services';
 import CtaFooter from '../components/sections/CtaFooter';
 
-const productionPhases = [
+const serviceProcesses = [
   {
-    num: '01',
-    phase: 'Pre-Production',
-    title: 'Concept & Blueprint',
-    image: '/media/director_monitor.jpg',
-    items: [
-      'Scriptwriting & Creative Screenplays',
-      'Visual Storyboarding & Moodboards',
-      'Location Scouting across Natham & Tamil Nadu',
-      'Casting, Actors & Model Procurement',
-      'Technical Equipment & Lighting Planning',
+    id: 'reels-production',
+    name: 'Reels Production',
+    steps: [
+      'Concept & Script',
+      'Location & Shoot',
+      'Video Editing (cuts, transitions, music sync)',
+      'Final Delivery',
     ],
   },
   {
-    num: '02',
-    phase: 'Production',
-    title: 'Cinematic Capture',
-    image: '/media/camera_rig.jpg',
-    items: [
-      'High-Resolution 4K/6K Multi-Cam Direction',
-      'Cinema Camera Rigs with Anamorphic Glass',
-      'Gimbal, Drone & High-Speed Tracking',
-      'Precision Studio & Location Lighting',
-      'Dedicated Multi-Track Audio Recording',
+    id: 'video-editing',
+    name: 'Video Editing',
+    steps: [
+      'Raw Footage Collection',
+      'Rough Cut',
+      'Color Correction & Sound/Music',
+      'Final Export & Revisions',
     ],
   },
   {
-    num: '03',
-    phase: 'Post-Production',
-    title: 'The Finish Line',
-    image: '/media/color_grading.jpg',
-    items: [
-      'Non-Linear Precision Offline Rhythm Editing',
-      'ACES Color Grading in DaVinci Resolve',
-      'Custom Sound Design & Foley Mixing',
-      '2D/3D Motion Titles & Dynamic VFX',
-      'Theatrical DCP & 4K Social Media Deliveries',
+    id: 'photography-model',
+    name: 'Photography (Model Shoot)',
+    steps: [
+      'Concept & Moodboard',
+      'Shoot Day',
+      'Photo Selection',
+      'Retouching & Delivery',
+    ],
+  },
+  {
+    id: 'product-shoot',
+    name: 'Product Shoot (Cafe Food, Jewellery)',
+    steps: [
+      'Product Brief',
+      'Styling & Lighting Setup',
+      'Shoot',
+      'Editing & Delivery',
+    ],
+  },
+  {
+    id: 'ads-shoot',
+    name: 'Ads Shoot',
+    steps: [
+      'Brief & Concept',
+      'Script/Storyboard',
+      'Production',
+      'Post-Production & Delivery',
+    ],
+  },
+  {
+    id: 'event-coverage',
+    name: 'Corporate & Private Events Coverage',
+    steps: [
+      'Event Briefing',
+      'Coverage on the Day',
+      'Editing & Highlights',
+      'Delivery',
     ],
   },
 ];
 
 const gearArsenal = [
-  { category: 'Cinema Cameras', gear: 'Arri Alexa Mini LF, RED V-Raptor 8K, Sony FX6 / FX3' },
-  { category: 'Glass & Optics', gear: 'Cooke Anamorphic /i, Zeiss Supreme Primes, Sony G-Master' },
-  { category: 'Lighting & Grip', gear: 'Aputure 600d / 1200d, Nanlite Pavotubes, C-Stands & Rigs' },
-  { category: 'Color & Mastering', gear: 'FSI Flanders Scientific XMP310 HDR Master Monitor, DaVinci Advanced Panels' },
+  {
+    category: 'Cinema Cameras',
+    items: ['Sony FX3', 'Sony A7R V', 'DJI Pocket 3', 'Sony ZV-E10'],
+  },
+  {
+    category: 'Optics & Gimbal',
+    items: [
+      'Sony 24-105mm',
+      'Sony 35mm',
+      'Sony 50mm',
+      'Sony 85mm',
+      'Tamron 70-180mm',
+      'Tamron 16-30mm',
+      'Gimbal: DJI RS 4 Pro Combo',
+      'Hollyland Pyro 7 Display Monitor',
+      'Hollyland Pyro H (TX & RX)',
+    ],
+  },
+  {
+    category: 'Lighting & Grip',
+    items: ['Tyfy 500W', 'Digitech 250W', 'RGB LC Light', 'Gobo Light'],
+  },
+];
+
+const softwareTools = [
+  'Adobe Premiere Pro',
+  'DaVinci Resolve',
+  'Avid Media Composer',
+];
+
+const otherServices = [
+  {
+    id: 'website-building',
+    title: 'Website Building',
+    icon: '🌐',
+    description: 'Custom, fast, and responsive websites crafted to showcase your brand and convert visitors.',
+  },
+  {
+    id: 'photo-frames',
+    title: 'Photo Frames',
+    icon: '🖼️',
+    description: 'Premium custom-crafted photo frames to preserve your finest moments and studio portraits.',
+  },
 ];
 
 export default function Services() {
+  const [activeProcessId, setActiveProcessId] = useState(serviceProcesses[0].id);
+  const activeProcess = serviceProcesses.find((p) => p.id === activeProcessId) || serviceProcesses[0];
+
   return (
     <div style={{ width: '100%', backgroundColor: 'var(--deep)' }}>
       <main
@@ -77,7 +140,7 @@ export default function Services() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
             <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: 'var(--yellow)', display: 'inline-block' }} />
             <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--teal)', fontWeight: 600 }}>
-              Studio Capabilities // Natham, Tamil Nadu
+              Studio Capabilities // Tamil Nadu
             </span>
           </div>
           <h1
@@ -102,7 +165,7 @@ export default function Services() {
               opacity: 0.9,
             }}
           >
-            Specializing in Ads Shoot, Reels Production, Short Films Making, and Video Editing. From viral social campaigns to theatrical cinema releases, our Natham-based studio builds productions with uncompromising craft.
+            Specializing in Ads Shoot, Reels Production, Short Films Making, and Video Editing. From viral social campaigns to theatrical cinema releases, our Tamil Nadu based studio builds productions with uncompromising craft.
           </p>
         </div>
 
@@ -146,25 +209,68 @@ export default function Services() {
               How We Direct Your Production
             </h2>
           </div>
-
+          {/* Service Process Selector Tabs */}
           <div
             style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.65rem',
+              marginBottom: '2.5rem',
+            }}
+            role="tablist"
+            aria-label="Select a service to view its production process"
+          >
+            {serviceProcesses.map((proc) => {
+              const isSelected = proc.id === activeProcessId;
+              return (
+                <button
+                  key={proc.id}
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveProcessId(proc.id)}
+                  style={{
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.06em',
+                    padding: '0.65rem 1.25rem',
+                    borderRadius: '100px',
+                    border: `1px solid ${isSelected ? 'var(--yellow)' : 'rgba(107,149,153,0.3)'}`,
+                    backgroundColor: isSelected ? 'var(--yellow)' : 'rgba(27,67,72,0.5)',
+                    color: isSelected ? 'var(--deep)' : 'var(--cloud)',
+                    cursor: 'pointer',
+                    transition: 'all 0.25s ease',
+                  }}
+                >
+                  {proc.name}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Service-Specific Steps Grid */}
+          <div
+            key={activeProcess.id}
+            style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-              gap: 'clamp(1.5rem, 2.5vw, 2.5rem)',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+              gap: 'clamp(1.25rem, 2.5vw, 2rem)',
               width: '100%',
+              animation: 'fadeInStep 0.35s ease forwards',
             }}
           >
-            {productionPhases.map((phase) => (
+            {activeProcess.steps.map((stepTitle, idx) => (
               <div
-                key={phase.num}
+                key={stepTitle}
                 style={{
                   borderRadius: '1.5rem',
                   backgroundColor: 'var(--mid)',
                   border: '1px solid rgba(107,149,153,0.22)',
-                  overflow: 'hidden',
+                  padding: '2rem 1.75rem',
                   display: 'flex',
                   flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '1.25rem',
                   transition: 'border-color 0.3s ease, transform 0.3s ease',
                   boxShadow: '0 12px 35px rgba(0,0,0,0.3)',
                 }}
@@ -174,127 +280,49 @@ export default function Services() {
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.borderColor = 'rgba(107,149,153,0.22)';
-                  e.currentTarget.style.transform = 'none';
+                  e.currentTarget.style.transform = 'translateY(0)';
                 }}
               >
-                {/* Phase Image Header */}
-                <div
-                  style={{
-                    position: 'relative',
-                    width: '100%',
-                    height: '180px',
-                    overflow: 'hidden',
-                    backgroundColor: '#0c1e21',
-                  }}
-                >
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      backgroundImage: `url(${phase.image})`,
-                      backgroundSize: 'cover',
-                      backgroundPosition: 'center',
-                    }}
-                  />
-                  <div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      background: 'linear-gradient(to top, var(--mid) 0%, transparent 60%)',
-                    }}
-                  />
-                  <div
-                    style={{
-                      position: 'absolute',
-                      top: '1.25rem',
-                      left: '1.25rem',
-                      right: '1.25rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      zIndex: 2,
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-display)',
-                        fontWeight: 900,
-                        fontSize: '2rem',
-                        color: 'var(--yellow)',
-                        lineHeight: 1,
-                        textShadow: '0 2px 10px rgba(0,0,0,0.8)',
-                      }}
-                    >
-                      {phase.num}
-                    </span>
-                    <span
-                      style={{
-                        fontFamily: 'var(--font-body)',
-                        fontSize: '0.68rem',
-                        letterSpacing: '0.2em',
-                        textTransform: 'uppercase',
-                        color: 'var(--cloud)',
-                        padding: '0.35rem 0.85rem',
-                        borderRadius: '100px',
-                        backgroundColor: 'rgba(16,40,44,0.85)',
-                        backdropFilter: 'blur(8px)',
-                        border: '1px solid rgba(242,211,79,0.3)',
-                        fontWeight: 700,
-                      }}
-                    >
-                      {phase.phase}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Phase Body */}
-                <div style={{ padding: 'clamp(1.5rem, 3vw, 2.5rem)', display: 'flex', flexDirection: 'column', flex: 1 }}>
-                  <h3
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span
                     style={{
                       fontFamily: 'var(--font-display)',
-                      fontWeight: 800,
-                      fontSize: '1.45rem',
-                      color: 'var(--cloud)',
-                      letterSpacing: '-0.01em',
-                      marginBottom: '1rem',
+                      fontWeight: 900,
+                      fontSize: '0.8rem',
+                      color: 'var(--deep)',
+                      backgroundColor: 'var(--yellow)',
+                      padding: '0.3rem 0.75rem',
+                      borderRadius: '100px',
+                      letterSpacing: '0.1em',
                     }}
                   >
-                    {phase.title}
-                  </h3>
-                  <ul
-                    style={{
-                      listStyle: 'none',
-                      padding: 0,
-                      margin: 0,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '0.8rem',
-                      borderTop: '1px solid rgba(107,149,153,0.18)',
-                      paddingTop: '1.25rem',
-                    }}
-                  >
-                    {phase.items.map((item) => (
-                      <li
-                        key={item}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.6rem',
-                          fontSize: '0.9rem',
-                          color: 'rgba(238,240,238,0.85)',
-                          fontFamily: 'var(--font-body)',
-                          lineHeight: 1.5,
-                        }}
-                      >
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: 'var(--yellow)', flexShrink: 0 }} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                    STEP {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span style={{ color: 'var(--teal)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
+                    {activeProcess.name.split(' ')[0]}
+                  </span>
                 </div>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 800,
+                    fontSize: 'clamp(1.25rem, 2vw, 1.55rem)',
+                    color: 'var(--cloud)',
+                    margin: 0,
+                    lineHeight: 1.25,
+                  }}
+                >
+                  {stepTitle}
+                </h3>
               </div>
             ))}
           </div>
+          <style>{`
+            @keyframes fadeInStep {
+              from { opacity: 0; transform: translateY(10px); }
+              to { opacity: 1; transform: translateY(0); }
+            }
+          `}</style>
         </div>
 
         {/* Gear Arsenal - FULL WIDTH */}
@@ -366,7 +394,7 @@ export default function Services() {
                 </h3>
               </div>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'var(--teal)', letterSpacing: '0.08em', margin: 0 }}>
-                Standard calibrated cinema kit stationed in Natham.
+                Standard calibrated cinema kit stationed in Tamil Nadu.
               </p>
             </div>
 
@@ -375,7 +403,7 @@ export default function Services() {
                 position: 'relative',
                 zIndex: 1,
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                 gap: '1.25rem',
                 width: '100%',
               }}
@@ -400,25 +428,171 @@ export default function Services() {
                       letterSpacing: '0.2em',
                       textTransform: 'uppercase',
                       color: 'var(--yellow)',
-                      marginBottom: '0.6rem',
+                      marginBottom: '0.85rem',
                       fontWeight: 700,
                     }}
                   >
                     {g.category}
                   </h5>
-                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.925rem', fontWeight: 600, color: 'var(--cloud)', lineHeight: 1.55, margin: 0 }}>
-                    {g.gear}
-                  </p>
+                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                    {g.items.map((item) => (
+                      <li
+                        key={item}
+                        style={{
+                          fontFamily: 'var(--font-body)',
+                          fontSize: '0.9rem',
+                          fontWeight: 600,
+                          color: 'var(--cloud)',
+                          lineHeight: 1.45,
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.55rem',
+                        }}
+                      >
+                        <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: 'var(--teal)', flexShrink: 0 }} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
+
+            {/* Software Tools Section */}
+            <div
+              style={{
+                position: 'relative',
+                zIndex: 1,
+                marginTop: '2.5rem',
+                paddingTop: '2rem',
+                borderTop: '1px solid rgba(107,149,153,0.2)',
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: '0.72rem',
+                  letterSpacing: '0.2em',
+                  textTransform: 'uppercase',
+                  color: 'var(--yellow)',
+                  display: 'block',
+                  marginBottom: '1rem',
+                  fontWeight: 700,
+                }}
+              >
+                Post-Production Tools
+              </span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+                {softwareTools.map((tool) => (
+                  <span
+                    key={tool}
+                    style={{
+                      fontFamily: 'var(--font-display)',
+                      fontWeight: 700,
+                      fontSize: '0.95rem',
+                      color: 'var(--cloud)',
+                      backgroundColor: 'rgba(16,40,44,0.85)',
+                      border: '1px solid rgba(107,149,153,0.3)',
+                      borderRadius: '100px',
+                      padding: '0.55rem 1.35rem',
+                    }}
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Other Services Section */}
+        <div
+          style={{
+            width: '100%',
+            padding: '0 clamp(1.5rem, 5vw, 6rem)',
+            marginBottom: '4rem',
+            boxSizing: 'border-box',
+          }}
+        >
+          <div style={{ marginBottom: '2.25rem', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '1rem' }}>
+            <div>
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.75rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--yellow)', display: 'block', marginBottom: '0.5rem', fontWeight: 700 }}>
+                Beyond Production
+              </span>
+              <h2
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 900,
+                  fontSize: 'clamp(2rem, 4.5vw, 3.2rem)',
+                  color: 'var(--cloud)',
+                  letterSpacing: '-0.02em',
+                  lineHeight: 1.1,
+                  margin: 0,
+                }}
+              >
+                Other Services
+              </h2>
+            </div>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.78rem', color: 'var(--teal)', letterSpacing: '0.12em', textTransform: 'uppercase', fontWeight: 600 }}>
+              More coming soon
+            </span>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+              gap: 'clamp(1.25rem, 2.5vw, 2rem)',
+              width: '100%',
+            }}
+          >
+            {otherServices.map((item) => (
+              <div
+                key={item.id}
+                style={{
+                  borderRadius: '1.5rem',
+                  backgroundColor: 'var(--mid)',
+                  border: '1px solid rgba(107,149,153,0.22)',
+                  padding: '2rem 1.75rem',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '1rem',
+                  transition: 'border-color 0.3s ease, transform 0.3s ease',
+                  boxShadow: '0 12px 35px rgba(0,0,0,0.3)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = 'var(--yellow)';
+                  e.currentTarget.style.transform = 'translateY(-5px)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = 'rgba(107,149,153,0.22)';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                }}
+              >
+                <div style={{ fontSize: '2rem', lineHeight: 1 }}>{item.icon}</div>
+                <h3
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 800,
+                    fontSize: '1.5rem',
+                    color: 'var(--cloud)',
+                    margin: 0,
+                  }}
+                >
+                  {item.title}
+                </h3>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.92rem', color: 'rgba(238,240,238,0.8)', lineHeight: 1.55, margin: 0 }}>
+                  {item.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </main>
 
       {/* Fullscreen CTA + Directory Footer */}
       <CtaFooter
-        eyebrow="PRODUCTION PACKAGES // NATHAM STUDIO"
+        eyebrow="PRODUCTION PACKAGES // TAMIL NADU STUDIO"
         titlePrefix="Bring your next campaign"
         titleHighlight="to reality."
         subtext="Whether you require commercial ad shoots, high-volume viral reels, narrative short films, or multi-format video editing, we engineer every frame to perfection."

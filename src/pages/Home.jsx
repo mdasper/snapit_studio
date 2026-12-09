@@ -116,7 +116,7 @@ export default function Home() {
           eyebrow="READY TO DIRECT YOUR STORY?"
           titlePrefix="Let's make something"
           titleHighlight="remarkable."
-          subtext="From high-concept commercial ads and viral reels to cinematic short films — our Natham studio turns ambitious ideas into cinema."
+          subtext="From high-concept commercial ads and viral reels to cinematic short films — our Tamil Nadu studio turns ambitious ideas into cinema."
           buttonText="Start A Project"
           buttonIcon="🎬"
           buttonLink="/contact"

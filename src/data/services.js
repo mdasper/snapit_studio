@@ -1,17 +1,29 @@
 export const services = [
   {
-    id: 'ads-shoot',
-    title: 'Ads Shoot',
-    icon: '🎬',
+    id: 'photography',
+    title: 'Photography',
+    icon: '📸',
     image: '/media/ads_shoot.jpg',
     description:
-      'High-impact brand commercial advertisements, TVCs, and digital promotional campaigns. We direct high-converting ad films combining cinematic optics, custom lighting setups, and persuasive visual storytelling.',
+      'High-resolution editorial, commercial, and brand photography crafted with calibrated studio lighting and cinema-grade optics.',
     items: [
-      'Commercial Ads & Brand Films',
-      'Product Showcase Ad Shoots',
-      'Jewellery & Fashion Commercials',
-      'Corporate & Business Ad Films',
-      'Storyboarding & Creative Direction',
+      'Model Shoot',
+      'Product Shoot (Cafe & Food, Jewellery, and more)',
+      'Ads Shoot',
+    ],
+  },
+  {
+    id: 'videography',
+    title: 'Videography',
+    icon: '🎥',
+    image: '/media/camera_rig.jpg',
+    description:
+      'Cinematic motion picture production tailored for brands, commercials, and digital campaigns with 4K/6K precision.',
+    items: [
+      'Model Shoot',
+      'Product Shoot (Cafe & Food, Jewellery, and more)',
+      'Reels Production (Personal Branding, Product Reels, Promotions, etc.)',
+      'Ads Shoot',
     ],
   },
   {
@@ -20,43 +32,23 @@ export const services = [
     icon: '📱',
     image: '/media/reels_production.jpg',
     description:
-      'Engineered for maximum viral reach and thumb-stopping visual engagement. From trendy high-energy fashion cuts to polished business reels, we produce 4K vertical content that dominates social feeds.',
+      'Engineered for maximum viral reach and thumb-stopping visual engagement across Instagram and social feeds.',
     items: [
-      'Viral Instagram Reels',
-      'Cinematic Brand Micro-Content',
-      'Product Showcase & Unboxing Reels',
-      'Seamless Dynamic Transitions',
-      'High-Engagement Social Campaigns',
+      'Personal Branding',
+      'Product Reels',
+      'Promotions, etc.',
     ],
   },
   {
-    id: 'short-films-making',
-    title: 'Short Films Making',
+    id: 'event-coverage',
+    title: 'Event Coverage',
     icon: '🎞️',
     image: '/media/short_film.jpg',
     description:
-      'Full-scale narrative cinema and storytelling. We take stories from the first script draft through casting, on-location cinematography with anamorphic lenses, to festival DCP mastering.',
+      'Comprehensive multi-cam event documentation capturing every keynote, candid moment, and highlight with cinematic polish.',
     items: [
-      'Original Scriptwriting & Screenplays',
-      'Cine-Scale Film Direction',
-      'Multi-Cam On-Location Shoots',
-      'Bespoke Score & Dialogue Foley',
-      'Theatrical Festival DCP Mastering',
-    ],
-  },
-  {
-    id: 'video-editing',
-    title: 'Video Editing & Post',
-    icon: '✂️',
-    image: '/media/video_editing.jpg',
-    description:
-      'Post-production where raw footage becomes cinematic gold. We provide non-linear offline/online editing, rhythmic pacing, ACES color grading in DaVinci Resolve, dynamic sound mixing, and VFX titles.',
-    items: [
-      'Non-Linear Rhythm Editing',
-      'DaVinci Resolve ACES Color Grading',
-      'Sound Design, Foley & Spatial Mixing',
-      '2D/3D Motion Graphics & Titles',
-      'Multi-Platform 4K Master Deliveries',
+      'Corporate Events Coverage',
+      'Private Events Coverage',
     ],
   },
 ];

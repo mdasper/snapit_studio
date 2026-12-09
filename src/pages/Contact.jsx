@@ -362,7 +362,7 @@ export default function Contact() {
                   content: (
                     <>
                       <p style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.15rem', color: 'var(--cloud)', marginBottom: '0.25rem' }}>SNAPIT STUDIOZ</p>
-                      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: 'var(--teal)' }}>Natham, Dindigul District, Tamil Nadu — 624401</p>
+                      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: 'var(--teal)' }}>Tamil Nadu, India</p>
                     </>
                   ),
                 },
@@ -396,7 +396,7 @@ export default function Contact() {
                   label: 'Office Hours',
                   content: (
                     <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'var(--teal)', lineHeight: 1.6, margin: 0 }}>
-                      Monday – Saturday: 09:30 – 19:30 IST<br />
+                      10 AM – 7 PM<br />
                       Shoots: 24/7 on call
                     </p>
                   ),

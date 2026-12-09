@@ -98,7 +98,7 @@ export default function Work() {
               marginBottom: '2.5rem',
             }}
           >
-            Specializing in Ads Shoot, Viral Reels Production, Narrative Short Films Making, and Precision Video Editing — crafted with cinema-grade optics right from Natham, Tamil Nadu.
+            Specializing in Ads Shoot, Viral Reels Production, Narrative Short Films Making, and Precision Video Editing — crafted with cinema-grade optics right from Tamil Nadu.
           </p>
 
           {/* ── Filter Row ───────────────────────────────────────────────── */}
@@ -193,7 +193,7 @@ export default function Work() {
         eyebrow="YOUR VISION // THE BIG SCREEN"
         titlePrefix="Ready to commission an"
         titleHighlight="award-winner?"
-        subtext="Have an ambitious commercial ad, a viral social reel campaign, or a dramatic short film idea? Let our Natham directors bring it to life."
+        subtext="Have an ambitious commercial ad, a viral social reel campaign, or a dramatic short film idea? Let our Tamil Nadu directors bring it to life."
         buttonText="Commission Your Film"
         buttonIcon="📽️"
         buttonLink="/contact"

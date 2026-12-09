@@ -86,7 +86,7 @@ export default function About() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
             <span style={{ width: 10, height: 10, borderRadius: '50%', backgroundColor: 'var(--yellow)', display: 'inline-block' }} />
             <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: 'var(--teal)', fontWeight: 600 }}>
-              The Studio Story // Natham, Tamil Nadu
+              The Studio Story // Tamil Nadu
             </span>
           </div>
           <h1
@@ -111,7 +111,7 @@ export default function About() {
               opacity: 0.9,
             }}
           >
-            Headquartered in Natham, Tamil Nadu with a dedicated mission: bring feature-film production standards,
+            Headquartered in Tamil Nadu with a dedicated mission: bring feature-film production standards,
             relentless optical discipline, and viral engagement to Ads Shoot, Reels Production, Short Films Making, and Professional Video Editing.
           </p>
         </div>
@@ -145,7 +145,7 @@ export default function About() {
               A Camera Is Only As Powerful As The Story In Front Of It.
             </h2>
             <p style={{ fontSize: '1.05rem', lineHeight: 1.8, color: 'var(--teal)', marginBottom: '1.25rem' }}>
-              We started SNAPIT STUDIOZ in Natham because we were exhausted by disposable, flat media. In an era
+              We started SNAPIT STUDIOZ in Tamil Nadu because we were exhausted by disposable, flat media. In an era
               where algorithms push volume over resonance, we treat every single production — from high-energy Instagram reels to commercial brand TVCs and festival short films — like an original work of art.
             </p>
             <p style={{ fontSize: '1.05rem', lineHeight: 1.8, color: 'var(--teal)', marginBottom: '2.5rem' }}>
@@ -214,7 +214,7 @@ export default function About() {
 
             <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.72rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--yellow)', fontWeight: 700 }}>
-                ESTD. 2017 // NATHAM
+                EST. 2025 // TAMIL NADU
               </span>
               <span style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: 'var(--yellow)', display: 'inline-block' }} />
             </div>
@@ -266,7 +266,7 @@ export default function About() {
               }}
             >
               <span>LAT: 10.2366° N</span>
-              <span>LONG: 78.2329° E (NATHAM)</span>
+              <span>LONG: 78.2329° E (TAMIL NADU)</span>
             </div>
           </div>
         </div>
@@ -368,7 +368,7 @@ export default function About() {
 
       {/* Fullscreen CTA + Directory Footer */}
       <CtaFooter
-        eyebrow="CREATIVE ALLIANCE // NATHAM"
+        eyebrow="CREATIVE ALLIANCE // TAMIL NADU"
         titlePrefix="Let's collaborate on the next"
         titleHighlight="cinematic triumph."
         subtext="We partner with passionate brand founders, agency directors, and indie filmmakers across Tamil Nadu and beyond. Step inside our studio."
