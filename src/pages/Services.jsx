@@ -396,20 +396,20 @@ export default function Services() {
           </div>
         </div>
 
-        {/* Gear Arsenal - FULL WIDTH */}
+        {/* Gear Arsenal - BENTO GRID */}
         <div
           style={{
             width: '100%',
             padding: '0 clamp(1.5rem, 5vw, 6rem)',
-            marginBottom: '4rem',
+            marginBottom: '4.5rem',
             boxSizing: 'border-box',
           }}
         >
           <div
             style={{
-              padding: 'clamp(2.5rem, 5vw, 4rem)',
+              padding: 'clamp(2rem, 4.5vw, 3.5rem)',
               borderRadius: '1.5rem',
-              backgroundColor: 'rgba(27,67,72,0.4)',
+              backgroundColor: 'rgba(27,67,72,0.38)',
               border: '1px solid rgba(107,149,153,0.25)',
               width: '100%',
               boxSizing: 'border-box',
@@ -419,6 +419,7 @@ export default function Services() {
           >
             {/* Ambient image backdrop */}
             <div
+              aria-hidden="true"
               style={{
                 position: 'absolute',
                 right: 0,
@@ -428,152 +429,407 @@ export default function Services() {
                 backgroundImage: 'url(/media/studio_lights.jpg)',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
-                opacity: 0.12,
+                opacity: 0.1,
                 pointerEvents: 'none',
               }}
             />
 
+            {/* Section Heading */}
             <div
               style={{
                 position: 'relative',
                 zIndex: 1,
                 display: 'flex',
                 flexWrap: 'wrap',
-                alignItems: 'flex-end',
+                alignItems: 'baseline',
                 justifyContent: 'space-between',
                 gap: '1rem',
-                marginBottom: '2.5rem',
+                marginBottom: '2.25rem',
                 paddingBottom: '1.5rem',
                 borderBottom: '1px solid rgba(107,149,153,0.2)',
               }}
             >
               <div>
-                <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--yellow)', display: 'block', marginBottom: '0.4rem', fontWeight: 700 }}>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-body)',
+                    fontSize: '0.7rem',
+                    letterSpacing: '0.2em',
+                    textTransform: 'uppercase',
+                    color: 'var(--yellow)',
+                    display: 'block',
+                    marginBottom: '0.45rem',
+                    fontWeight: 700,
+                  }}
+                >
                   Hardware & Tooling
                 </span>
                 <h3
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontWeight: 900,
-                    fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
+                    fontSize: 'clamp(1.8rem, 3.8vw, 2.75rem)',
                     color: 'var(--cloud)',
                     letterSpacing: '-0.02em',
+                    lineHeight: 1.12,
                     margin: 0,
                   }}
                 >
                   Our Production Arsenal
                 </h3>
               </div>
-              <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'var(--teal)', letterSpacing: '0.08em', margin: 0 }}>
+              <p
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: '0.88rem',
+                  color: 'var(--teal)',
+                  letterSpacing: '0.06em',
+                  margin: 0,
+                }}
+              >
                 Standard calibrated cinema kit stationed in Tamil Nadu.
               </p>
             </div>
 
-            <div
-              style={{
-                position: 'relative',
-                zIndex: 1,
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
-                gap: '1.25rem',
-                width: '100%',
-              }}
-            >
-              {gearArsenal.map((g) => (
-                <div
-                  key={g.category}
-                  style={{
-                    padding: '1.5rem 1.75rem',
-                    borderRadius: '1rem',
-                    backgroundColor: 'rgba(16,40,44,0.75)',
-                    border: '1px solid rgba(107,149,153,0.2)',
-                    transition: 'border-color 0.25s',
-                  }}
-                  onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--yellow)'}
-                  onMouseLeave={(e) => e.currentTarget.style.borderColor = 'rgba(107,149,153,0.2)'}
-                >
-                  <h5
-                    style={{
-                      fontFamily: 'var(--font-body)',
-                      fontSize: '0.72rem',
-                      letterSpacing: '0.2em',
-                      textTransform: 'uppercase',
-                      color: 'var(--yellow)',
-                      marginBottom: '0.85rem',
-                      fontWeight: 700,
-                    }}
-                  >
-                    {g.category}
-                  </h5>
-                  <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                    {g.items.map((item) => (
-                      <li
-                        key={item}
-                        style={{
-                          fontFamily: 'var(--font-body)',
-                          fontSize: '0.9rem',
-                          fontWeight: 600,
-                          color: 'var(--cloud)',
-                          lineHeight: 1.45,
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.55rem',
-                        }}
-                      >
-                        <span style={{ width: '5px', height: '5px', borderRadius: '50%', backgroundColor: 'var(--teal)', flexShrink: 0 }} />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            {/* 12-Column Bento Grid */}
+            <div className="arsenal-bento-grid" style={{ position: 'relative', zIndex: 1 }}>
+              {(() => {
+                const cameras = gearArsenal.find((g) => g.category === 'Cinema Cameras');
+                const lighting = gearArsenal.find((g) => g.category === 'Lighting & Grip');
+                const optics = gearArsenal.find((g) => g.category === 'Optics & Gimbal');
+                const lenses = optics ? optics.items.filter((i) => i.includes('Sony') || i.includes('Tamron')) : [];
+                const support = optics ? optics.items.filter((i) => !i.includes('Sony') && !i.includes('Tamron')) : [];
 
-            {/* Software Tools Section */}
-            <div
-              style={{
-                position: 'relative',
-                zIndex: 1,
-                marginTop: '2.5rem',
-                paddingTop: '2rem',
-                borderTop: '1px solid rgba(107,149,153,0.2)',
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: '0.72rem',
-                  letterSpacing: '0.2em',
-                  textTransform: 'uppercase',
-                  color: 'var(--yellow)',
-                  display: 'block',
-                  marginBottom: '1rem',
-                  fontWeight: 700,
-                }}
-              >
-                Post-Production Tools
-              </span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
-                {softwareTools.map((tool) => (
-                  <span
-                    key={tool}
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontWeight: 700,
-                      fontSize: '0.95rem',
-                      color: 'var(--cloud)',
-                      backgroundColor: 'rgba(16,40,44,0.85)',
-                      border: '1px solid rgba(107,149,153,0.3)',
-                      borderRadius: '100px',
-                      padding: '0.55rem 1.35rem',
-                    }}
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
+                const handleSpotlight = (e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                };
+
+                return (
+                  <>
+                    {/* Cinema Cameras (Left Top-Left) */}
+                    {cameras && (
+                      <div
+                        className="arsenal-card arsenal-cameras"
+                        onMouseMove={handleSpotlight}
+                      >
+                        <div className="arsenal-spotlight" aria-hidden="true" />
+                        <div className="arsenal-card-head">
+                          <div className="arsenal-card-title-wrap">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M23 7l-7 5 7 5V7z" />
+                              <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                            </svg>
+                            <h5 className="arsenal-card-title">{cameras.category}</h5>
+                          </div>
+                          <span className="arsenal-count-badge">{cameras.items.length} items</span>
+                        </div>
+                        <div className="arsenal-2x2-grid">
+                          {cameras.items.map((item) => (
+                            <div key={item} className="arsenal-item-tile">
+                              <span className="arsenal-gold-dot" />
+                              <span>{item}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Lighting & Grip (Left Top-Right) */}
+                    {lighting && (
+                      <div
+                        className="arsenal-card arsenal-lighting"
+                        onMouseMove={handleSpotlight}
+                      >
+                        <div className="arsenal-spotlight" aria-hidden="true" />
+                        <div className="arsenal-card-head">
+                          <div className="arsenal-card-title-wrap">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M9 18h6" />
+                              <path d="M10 22h4" />
+                              <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+                            </svg>
+                            <h5 className="arsenal-card-title">{lighting.category}</h5>
+                          </div>
+                          <span className="arsenal-count-badge">{lighting.items.length} items</span>
+                        </div>
+                        <div className="arsenal-2x2-grid">
+                          {lighting.items.map((item) => (
+                            <div key={item} className="arsenal-item-tile">
+                              <span className="arsenal-gold-dot" />
+                              <span>{item}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Optics & Gimbal (Right Tall Card spanning both rows) */}
+                    {optics && (
+                      <div
+                        className="arsenal-card arsenal-optics"
+                        onMouseMove={handleSpotlight}
+                      >
+                        <div className="arsenal-spotlight" aria-hidden="true" />
+                        <div className="arsenal-card-head">
+                          <div className="arsenal-card-title-wrap">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <circle cx="12" cy="12" r="10" />
+                              <line x1="14.31" y1="8" x2="20.05" y2="17.94" />
+                              <line x1="9.69" y1="8" x2="21.17" y2="8" />
+                              <line x1="7.38" y1="12" x2="13.12" y2="2.06" />
+                              <line x1="9.69" y1="16" x2="3.95" y2="6.06" />
+                              <line x1="14.31" y1="16" x2="2.83" y2="16" />
+                              <line x1="16.62" y1="12" x2="10.88" y2="21.94" />
+                            </svg>
+                            <h5 className="arsenal-card-title">{optics.category}</h5>
+                          </div>
+                          <span className="arsenal-count-badge">{optics.items.length} items</span>
+                        </div>
+
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', flex: 1, justifyContent: 'space-between' }}>
+                          <div>
+                            <span className="arsenal-sublabel">Lenses</span>
+                            <div className="arsenal-2x2-grid">
+                              {lenses.map((item) => (
+                                <div key={item} className="arsenal-item-tile">
+                                  <span className="arsenal-gold-dot" />
+                                  <span>{item}</span>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div style={{ height: '1px', background: 'rgba(107,149,153,0.2)' }} />
+
+                          <div>
+                            <span className="arsenal-sublabel">Support & Monitoring</span>
+                            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                              {support.map((item) => (
+                                <li key={item} className="arsenal-item-tile" style={{ justifyContent: 'flex-start' }}>
+                                  <span className="arsenal-gold-dot" />
+                                  <span>{item}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Post-Production Tools (Left Bottom Wide Card) */}
+                    <div
+                      className="arsenal-card arsenal-tools"
+                      onMouseMove={handleSpotlight}
+                    >
+                      <div className="arsenal-spotlight" aria-hidden="true" />
+                      <div className="arsenal-card-head">
+                        <div className="arsenal-card-title-wrap">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--yellow)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+                            <line x1="7" y1="2" x2="7" y2="22" />
+                            <line x1="17" y1="2" x2="17" y2="22" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                          </svg>
+                          <h5 className="arsenal-card-title">Post-Production Tools</h5>
+                        </div>
+                        <span className="arsenal-count-badge">{softwareTools.length} tools</span>
+                      </div>
+                      <div className="arsenal-tools-row">
+                        {softwareTools.map((tool) => (
+                          <div key={tool} className="arsenal-tool-chip">
+                            <span className="arsenal-gold-dot" />
+                            <span>{tool}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           </div>
+
+          <style>{`
+            .arsenal-bento-grid {
+              display: grid;
+              grid-template-columns: 1fr;
+              gap: 24px;
+            }
+            @media (min-width: 768px) {
+              .arsenal-bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+              }
+              .arsenal-optics,
+              .arsenal-tools {
+                grid-column: 1 / -1;
+              }
+            }
+            @media (min-width: 1024px) {
+              .arsenal-bento-grid {
+                grid-template-columns: repeat(12, 1fr);
+                grid-auto-rows: auto;
+              }
+              .arsenal-cameras {
+                grid-column: 1 / span 4;
+                grid-row: 1;
+              }
+              .arsenal-lighting {
+                grid-column: 5 / span 3;
+                grid-row: 1;
+              }
+              .arsenal-tools {
+                grid-column: 1 / span 7;
+                grid-row: 2;
+              }
+              .arsenal-optics {
+                grid-column: 8 / span 5;
+                grid-row: 1 / span 2;
+              }
+            }
+            .arsenal-card {
+              position: relative;
+              padding: 1.75rem;
+              border-radius: 1.25rem;
+              background: linear-gradient(145deg, rgba(16,40,44,0.88), rgba(27,67,72,0.48));
+              border: 1px solid rgba(107,149,153,0.24);
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              gap: 1.25rem;
+              overflow: hidden;
+              box-sizing: border-box;
+              transition: border-color 0.25s ease, transform 0.25s ease;
+            }
+            .arsenal-card:hover {
+              border-color: var(--yellow);
+              transform: translateY(-3px);
+            }
+            .arsenal-spotlight {
+              position: absolute;
+              inset: 0;
+              background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(242,211,79,0.08), transparent 70%);
+              opacity: 0;
+              transition: opacity 0.3s ease;
+              pointer-events: none;
+            }
+            @media (hover: hover) {
+              .arsenal-card:hover .arsenal-spotlight {
+                opacity: 1;
+              }
+            }
+            .arsenal-card-head {
+              position: relative;
+              z-index: 1;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 0.75rem;
+            }
+            .arsenal-card-title-wrap {
+              display: flex;
+              align-items: center;
+              gap: 0.6rem;
+            }
+            .arsenal-card-title {
+              font-family: var(--font-body);
+              font-size: 0.74rem;
+              letter-spacing: 0.18em;
+              text-transform: uppercase;
+              color: var(--yellow);
+              margin: 0;
+              font-weight: 700;
+            }
+            .arsenal-count-badge {
+              font-family: var(--font-body);
+              font-size: 0.68rem;
+              font-weight: 700;
+              color: var(--yellow);
+              background: rgba(242,211,79,0.12);
+              border: 1px solid rgba(242,211,79,0.3);
+              border-radius: 100px;
+              padding: 0.2rem 0.65rem;
+              white-space: nowrap;
+            }
+            .arsenal-sublabel {
+              font-family: var(--font-body);
+              font-size: 0.68rem;
+              letter-spacing: 0.14em;
+              text-transform: uppercase;
+              color: var(--teal);
+              font-weight: 700;
+              display: block;
+              margin-bottom: 0.6rem;
+            }
+            .arsenal-2x2-grid {
+              position: relative;
+              z-index: 1;
+              display: grid;
+              grid-template-columns: repeat(2, 1fr);
+              gap: 0.65rem;
+              flex: 1;
+              align-content: stretch;
+            }
+            .arsenal-item-tile {
+              display: flex;
+              align-items: center;
+              gap: 0.55rem;
+              padding: 0.7rem 0.85rem;
+              border-radius: 0.75rem;
+              background: rgba(16,40,44,0.65);
+              border: 1px solid rgba(107,149,153,0.2);
+              font-family: var(--font-body);
+              font-size: 0.85rem;
+              font-weight: 600;
+              color: var(--cloud);
+              line-height: 1.3;
+              transition: border-color 0.2s ease, background 0.2s ease;
+            }
+            .arsenal-item-tile:hover {
+              border-color: rgba(242,211,79,0.45);
+              background: rgba(242,211,79,0.06);
+            }
+            .arsenal-gold-dot {
+              width: 6px;
+              height: 6px;
+              border-radius: 50%;
+              background: var(--yellow);
+              flex-shrink: 0;
+            }
+            .arsenal-tools-row {
+              position: relative;
+              z-index: 1;
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+              gap: 0.85rem;
+            }
+            .arsenal-tool-chip {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0.6rem;
+              padding: 0.85rem 1.15rem;
+              border-radius: 100px;
+              background: rgba(16,40,44,0.85);
+              border: 1px solid rgba(107,149,153,0.3);
+              font-family: var(--font-display);
+              font-size: 0.92rem;
+              font-weight: 700;
+              color: var(--cloud);
+              transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            }
+            .arsenal-tool-chip:hover {
+              border-color: var(--yellow);
+              box-shadow: 0 0 18px rgba(242,211,79,0.18);
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .arsenal-card, .arsenal-spotlight, .arsenal-item-tile, .arsenal-tool-chip {
+                transition: none !important;
+                transform: none !important;
+              }
+            }
+          `}</style>
         </div>
 
         {/* Other Services Section */}

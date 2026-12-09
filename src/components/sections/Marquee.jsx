@@ -41,7 +41,7 @@ export default function Marquee() {
       // Infinite loop
       animRef.current = gsap.to(track, {
         x: -totalWidth,
-        duration: 45,
+        duration: 90,
         ease: 'none',
         repeat: -1,
         modifiers: {
