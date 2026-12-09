@@ -3,12 +3,11 @@ import { siteConfig } from '../data/siteConfig';
 import CtaFooter from '../components/sections/CtaFooter';
 
 const serviceOptions = [
-  'Ads Shoot (Commercial & TVC)',
-  'Reels Production (Viral Social Content)',
-  'Short Films Making (Narrative & Directing)',
-  'Video Editing & ACES Color Grading',
-  'Editorial & Commercial Photography',
-  'Full Campaign Production',
+  'Photography',
+  'Videography',
+  'Reels Production',
+  'Event Coverage',
+  'Other Services',
 ];
 
 const budgetRanges = [
@@ -21,7 +20,8 @@ const budgetRanges = [
 
 const inputStyle = {
   width: '100%',
-  padding: '1rem 1.25rem',
+  minHeight: '48px',
+  padding: '0.85rem 1.25rem',
   borderRadius: '0.85rem',
   backgroundColor: 'rgba(16,40,44,0.85)',
   border: '1px solid rgba(107,149,153,0.3)',
@@ -29,7 +29,7 @@ const inputStyle = {
   fontFamily: 'var(--font-body)',
   fontSize: '0.95rem',
   outline: 'none',
-  transition: 'border-color 0.25s ease',
+  transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
   boxSizing: 'border-box',
 };
 
@@ -187,8 +187,8 @@ export default function Contact() {
                   </FormGroup>
                 </div>
 
-                {/* Phone */}
-                <div style={{ marginBottom: '1.5rem' }}>
+                {/* Phone + Service / Project Type */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
                   <FormGroup label="Phone (Optional)">
                     <input
                       type="tel"
@@ -196,15 +196,11 @@ export default function Contact() {
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       onFocus={() => setFocused('phone')}
                       onBlur={() => setFocused('')}
-                      placeholder="+91 98765 43210"
+                      placeholder="+91 63791 83262"
                       style={field('phone')}
                     />
                   </FormGroup>
-                </div>
-
-                {/* Service + Budget */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.25rem', marginBottom: '1.5rem' }}>
-                  <FormGroup label="Discipline Needed">
+                  <FormGroup label="Service / Project Type">
                     <select
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
@@ -215,6 +211,10 @@ export default function Contact() {
                       ))}
                     </select>
                   </FormGroup>
+                </div>
+
+                {/* Budget */}
+                <div style={{ marginBottom: '1.5rem' }}>
                   <FormGroup label="Estimated Budget Range">
                     <select
                       value={formData.budget}

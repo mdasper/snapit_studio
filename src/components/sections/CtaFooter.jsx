@@ -281,15 +281,21 @@ export default function CtaFooter({
       {/* ── 3. Bottom Studio Directory Footer Block (FULL VIEWPORT WIDTH) ─── */}
       <div
         style={{
-          borderTop: '1px solid rgba(107, 149, 153, 0.2)',
-          background: 'rgba(16, 40, 44, 0.75)',
-          padding: 'clamp(3.5rem, 6vw, 5rem) clamp(2rem, 5vw, 6rem) 2.5rem',
+          borderTop: '1px solid rgba(242, 211, 79, 0.2)',
+          boxShadow: 'inset 0 1px 0 rgba(107, 149, 153, 0.12)',
+          background: 'rgba(16, 40, 44, 0.82)',
+          padding: 'clamp(3.5rem, 6vw, 5rem) clamp(1.5rem, 5vw, 6rem) 2.25rem',
           width: '100%',
           flexShrink: 0,
           boxSizing: 'border-box',
         }}
       >
-        <div className="footer-columns-grid">
+        <div
+          className="footer-columns-grid"
+          style={{
+            alignItems: 'start',
+          }}
+        >
           {/* Col 1: Studio Brand */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem', marginBottom: '1.25rem' }}>
@@ -383,7 +389,7 @@ export default function CtaFooter({
             >
               Direct Line
             </h4>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', marginBottom: '1.5rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', marginBottom: '1.25rem' }}>
               <a
                 href={`mailto:${siteConfig.email}`}
                 style={{
@@ -394,8 +400,8 @@ export default function CtaFooter({
                   transition: 'color 0.2s ease',
                   opacity: 0.85,
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.color = 'var(--yellow)'}
-                onMouseLeave={(e) => e.currentTarget.style.color = 'var(--cloud)'}
+                onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--yellow)'; e.currentTarget.style.opacity = '1'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--cloud)'; e.currentTarget.style.opacity = '0.85'; }}
               >
                 {siteConfig.email}
               </a>
@@ -409,11 +415,20 @@ export default function CtaFooter({
                   transition: 'color 0.2s ease',
                   opacity: 0.85,
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.color = 'var(--yellow)'}
-                onMouseLeave={(e) => e.currentTarget.style.color = 'var(--cloud)'}
+                onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--yellow)'; e.currentTarget.style.opacity = '1'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--cloud)'; e.currentTarget.style.opacity = '0.85'; }}
               >
                 {siteConfig.phone}
               </a>
+              <span
+                style={{
+                  fontFamily: 'var(--font-body)',
+                  fontSize: '0.88rem',
+                  color: 'var(--teal)',
+                }}
+              >
+                Office Hours: 10 AM – 7 PM
+              </span>
             </div>
 
             {/* WhatsApp Pill */}
@@ -425,7 +440,7 @@ export default function CtaFooter({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '0.5rem',
-                padding: '0.65rem 1.4rem',
+                padding: '0.6rem 1.25rem',
                 borderRadius: '100px',
                 background: 'rgba(37, 211, 102, 0.12)',
                 border: '1px solid rgba(37, 211, 102, 0.45)',
@@ -434,7 +449,7 @@ export default function CtaFooter({
                 fontSize: '0.85rem',
                 fontWeight: 700,
                 textDecoration: 'none',
-                letterSpacing: '0.05em',
+                letterSpacing: '0.04em',
                 transition: 'background 0.2s ease',
               }}
               onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(37, 211, 102, 0.22)'}
@@ -538,13 +553,22 @@ export default function CtaFooter({
           </div>
         </div>
 
+        {/* Thin gradient divider */}
+        <div
+          aria-hidden="true"
+          style={{
+            width: '100%',
+            height: '1px',
+            background: 'linear-gradient(90deg, transparent, rgba(242, 211, 79, 0.35), rgba(107, 149, 153, 0.25), transparent)',
+            marginBottom: '1.75rem',
+          }}
+        />
+
         {/* ── 4. Copyright & Credits Bar ───────────────────────────────── */}
         <div
           className="footer-copyright-bar"
           style={{
             width: '100%',
-            paddingTop: '2rem',
-            borderTop: '1px solid rgba(107, 149, 153, 0.15)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -557,40 +581,31 @@ export default function CtaFooter({
           }}
         >
           <div>
-            © {new Date().getFullYear()} SNAPIT STUDIOZ. All motion, sound & visual rights reserved.
+            © 2025 SNAPIT STUDIOZ. All rights reserved.
           </div>
-          <a
-            href="https://11-11-digital-solution.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-credit-link"
-            aria-label="Crafted by 11 11 Digital Solutions — visit portfolio"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.625rem',
-              padding: '0.375rem 0.875rem',
-              borderRadius: '9999px',
-              color: '#fff',
-              textDecoration: 'none',
-              letterSpacing: 'normal',
-              whiteSpace: 'nowrap',
-              marginLeft: 'auto',
-              transition: 'background 0.3s ease',
-            }}
-          >
-            <span style={{ fontSize: '0.6875rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'rgba(255, 255, 255, 0.6)' }}>
-              Crafted by
-            </span>
-            <img
-              src="https://11-11-digital-solution.vercel.app/logo-credit.png"
-              alt=""
-              style={{ height: '1.25rem', width: 'auto', objectFit: 'contain' }}
-            />
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#fff' }}>
-              11 11 Digital Solutions
-            </span>
-          </a>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              style={{
+                background: 'none',
+                border: '1px solid rgba(107, 149, 153, 0.3)',
+                borderRadius: '100px',
+                padding: '0.35rem 0.9rem',
+                color: 'var(--cloud)',
+                fontFamily: 'var(--font-body)',
+                fontSize: '0.75rem',
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                cursor: 'pointer',
+                transition: 'border-color 0.2s ease, color 0.2s ease',
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--yellow)'; e.currentTarget.style.color = 'var(--yellow)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(107, 149, 153, 0.3)'; e.currentTarget.style.color = 'var(--cloud)'; }}
+            >
+              Back to top ↑
+            </button>
+          </div>
         </div>
       </div>
     </footer>

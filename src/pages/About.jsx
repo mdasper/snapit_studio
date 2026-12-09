@@ -56,8 +56,8 @@ const studioPrinciples = [
 ];
 
 const stats = [
-  { value: '150+', label: 'Projects Delivered' },
-  { value: '8+', label: 'Years in Frame' },
+  { value: '30+', label: 'Projects Delivered' },
+  { value: '2+', label: 'Years in Frame' },
   { value: '4', label: 'Core Disciplines' },
 ];
 

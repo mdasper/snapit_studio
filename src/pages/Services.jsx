@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { services } from '../data/services';
 import CtaFooter from '../components/sections/CtaFooter';
 
@@ -209,13 +210,13 @@ export default function Services() {
               How We Direct Your Production
             </h2>
           </div>
-          {/* Service Process Selector Tabs */}
+          {/* Service Process Selector Tabs with Framer Motion layoutId */}
           <div
             style={{
               display: 'flex',
               flexWrap: 'wrap',
               gap: '0.65rem',
-              marginBottom: '2.5rem',
+              marginBottom: '3rem',
             }}
             role="tablist"
             aria-label="Select a service to view its production process"
@@ -229,100 +230,170 @@ export default function Services() {
                   aria-selected={isSelected}
                   onClick={() => setActiveProcessId(proc.id)}
                   style={{
+                    position: 'relative',
                     fontFamily: 'var(--font-body)',
                     fontSize: '0.78rem',
                     fontWeight: 700,
                     letterSpacing: '0.06em',
-                    padding: '0.65rem 1.25rem',
+                    padding: '0.7rem 1.35rem',
                     borderRadius: '100px',
                     border: `1px solid ${isSelected ? 'var(--yellow)' : 'rgba(107,149,153,0.3)'}`,
-                    backgroundColor: isSelected ? 'var(--yellow)' : 'rgba(27,67,72,0.5)',
+                    backgroundColor: 'rgba(27,67,72,0.45)',
                     color: isSelected ? 'var(--deep)' : 'var(--cloud)',
                     cursor: 'pointer',
-                    transition: 'all 0.25s ease',
+                    overflow: 'hidden',
+                    transition: 'color 0.25s ease, border-color 0.25s ease',
                   }}
                 >
-                  {proc.name}
+                  {isSelected && (
+                    <motion.span
+                      layoutId="activeServiceTab"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        backgroundColor: 'var(--yellow)',
+                        borderRadius: '100px',
+                        zIndex: 0,
+                      }}
+                    />
+                  )}
+                  <span style={{ position: 'relative', zIndex: 1 }}>{proc.name}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* Service-Specific Steps Grid */}
-          <div
-            key={activeProcess.id}
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-              gap: 'clamp(1.25rem, 2.5vw, 2rem)',
-              width: '100%',
-              animation: 'fadeInStep 0.35s ease forwards',
-            }}
-          >
-            {activeProcess.steps.map((stepTitle, idx) => (
-              <div
-                key={stepTitle}
+          {/* Cinematic Timeline */}
+          <div style={{ position: 'relative', width: '100%' }}>
+            {/* Glowing gold connecting line */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                top: '28px',
+                left: '24px',
+                right: '24px',
+                height: '2px',
+                background: 'linear-gradient(90deg, rgba(242,211,79,0.15), var(--yellow), rgba(242,211,79,0.15))',
+                boxShadow: '0 0 12px rgba(242,211,79,0.35)',
+                zIndex: 0,
+                display: 'none',
+              }}
+              className="timeline-desktop-line"
+            />
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeProcess.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.25 }}
                 style={{
-                  borderRadius: '1.5rem',
-                  backgroundColor: 'var(--mid)',
-                  border: '1px solid rgba(107,149,153,0.22)',
-                  padding: '2rem 1.75rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: '1.25rem',
-                  transition: 'border-color 0.3s ease, transform 0.3s ease',
-                  boxShadow: '0 12px 35px rgba(0,0,0,0.3)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--yellow)';
-                  e.currentTarget.style.transform = 'translateY(-5px)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'rgba(107,149,153,0.22)';
-                  e.currentTarget.style.transform = 'translateY(0)';
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                  gap: 'clamp(1.25rem, 2.5vw, 2rem)',
+                  width: '100%',
+                  position: 'relative',
+                  zIndex: 1,
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontWeight: 900,
-                      fontSize: '0.8rem',
-                      color: 'var(--deep)',
-                      backgroundColor: 'var(--yellow)',
-                      padding: '0.3rem 0.75rem',
-                      borderRadius: '100px',
-                      letterSpacing: '0.1em',
-                    }}
-                  >
-                    STEP {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span style={{ color: 'var(--teal)', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-                    {activeProcess.name.split(' ')[0]}
-                  </span>
-                </div>
-                <h3
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontWeight: 800,
-                    fontSize: 'clamp(1.25rem, 2vw, 1.55rem)',
-                    color: 'var(--cloud)',
-                    margin: 0,
-                    lineHeight: 1.25,
-                  }}
-                >
-                  {stepTitle}
-                </h3>
-              </div>
-            ))}
+                {activeProcess.steps.map((stepTitle, idx) => {
+                  const stepIcons = ['🎯', '🎬', '⚡', '✨'];
+                  return (
+                    <motion.div
+                      key={stepTitle}
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: idx * 0.08 }}
+                      style={{
+                        position: 'relative',
+                        borderRadius: '1.5rem',
+                        background: 'linear-gradient(145deg, rgba(27,67,72,0.75), rgba(16,40,44,0.85))',
+                        backdropFilter: 'blur(12px)',
+                        border: '1px solid rgba(107,149,153,0.28)',
+                        padding: '2rem 1.75rem',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        justifyContent: 'space-between',
+                        gap: '1.5rem',
+                        overflow: 'hidden',
+                        boxShadow: '0 14px 36px rgba(0,0,0,0.35)',
+                        transition: 'border-color 0.3s ease, transform 0.3s ease',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.borderColor = 'var(--yellow)';
+                        e.currentTarget.style.transform = 'translateY(-5px)';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.borderColor = 'rgba(107,149,153,0.28)';
+                        e.currentTarget.style.transform = 'translateY(0)';
+                      }}
+                    >
+                      {/* Viewfinder corner brackets */}
+                      <span aria-hidden="true" style={{ position: 'absolute', top: '12px', left: '12px', width: '10px', height: '10px', borderTop: '1.5px solid rgba(242,211,79,0.45)', borderLeft: '1.5px solid rgba(242,211,79,0.45)' }} />
+                      <span aria-hidden="true" style={{ position: 'absolute', bottom: '12px', right: '12px', width: '10px', height: '10px', borderBottom: '1.5px solid rgba(242,211,79,0.45)', borderRight: '1.5px solid rgba(242,211,79,0.45)' }} />
+
+                      {/* Large faint step number */}
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          position: 'absolute',
+                          right: '1rem',
+                          bottom: '-0.5rem',
+                          fontFamily: 'var(--font-display)',
+                          fontWeight: 900,
+                          fontSize: '5rem',
+                          color: 'transparent',
+                          WebkitTextStroke: '1px rgba(107,149,153,0.12)',
+                          lineHeight: 1,
+                          pointerEvents: 'none',
+                          userSelect: 'none',
+                        }}
+                      >
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', position: 'relative', zIndex: 1 }}>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-display)',
+                            fontWeight: 900,
+                            fontSize: '0.8rem',
+                            color: 'var(--deep)',
+                            backgroundColor: 'var(--yellow)',
+                            padding: '0.35rem 0.85rem',
+                            borderRadius: '100px',
+                            letterSpacing: '0.1em',
+                            boxShadow: '0 0 14px rgba(242,211,79,0.35)',
+                          }}
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span style={{ fontSize: '1.25rem' }}>{stepIcons[idx % stepIcons.length]}</span>
+                      </div>
+
+                      <h3
+                        style={{
+                          position: 'relative',
+                          zIndex: 1,
+                          fontFamily: 'var(--font-display)',
+                          fontWeight: 800,
+                          fontSize: 'clamp(1.2rem, 1.9vw, 1.45rem)',
+                          color: 'var(--cloud)',
+                          margin: 0,
+                          lineHeight: 1.3,
+                        }}
+                      >
+                        {stepTitle}
+                      </h3>
+                    </motion.div>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
           </div>
-          <style>{`
-            @keyframes fadeInStep {
-              from { opacity: 0; transform: translateY(10px); }
-              to { opacity: 1; transform: translateY(0); }
-            }
-          `}</style>
         </div>
 
         {/* Gear Arsenal - FULL WIDTH */}
